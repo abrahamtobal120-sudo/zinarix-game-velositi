@@ -1,0 +1,28 @@
+ZINARIX VELOCITY 1.0
+====================
+
+Juego de carreras para Windows basado en Stunt Rally 3.3 (https://github.com/stuntrally/stuntrally3),
+con identidad visual propia: interfaz negra y azul electrico, logotipo, menus rediseniados y fuente Orbitron.
+
+Jugar
+-----
+- Abre "Zinarix Velocity" desde el menu Inicio o el escritorio.
+- La primera vez aparece la ventana de configuracion de graficos (OGRE): elige el renderizador
+  (Direct3D 11, OpenGL 3+ o Vulkan) y la resolucion, y pulsa Aceptar.
+- Dentro del juego: Opciones > Graficos tiene 8 niveles de calidad, de equipos antiguos a equipos gaming.
+- Teclado, mando y volante se configuran en Opciones > Controles.
+
+Licencias y atribuciones
+------------------------
+- Codigo del juego: Stunt Rally 3 (c) Crystal Hammer y colaboradores, GNU GPL v3 (ver License.txt).
+  Codigo fuente: https://github.com/stuntrally/stuntrally3 (version 3.3)
+  Cambios y scripts de Zinarix Velocity: https://github.com/abrahamtobal120-sudo/zinarix-game-velositi (rama "release")
+- Pistas, vehiculos, texturas y sonidos: los de Stunt Rally 3.3, con las licencias indicadas
+  en data\tracks\License.txt y en la lista de autores y licencias por recurso:
+  https://github.com/stuntrally/stuntrally3/blob/main/docs/data.md
+  Aviso: segun esa documentacion, algunos sonidos de motor y algunos cielos no tienen una licencia libre clara.
+- Fuente Orbitron: (c) The Orbitron Project Authors, SIL Open Font License 1.1 (data\hud\fonts-orbitron\OFL.txt).
+- Logotipo, icono, colores de interfaz y barras del menu de Zinarix Velocity: creados para este proyecto.
+- Runtime de Microsoft Visual C++ (msvcp140.dll, vcruntime140*.dll): componentes redistribuibles de Microsoft.
+
+Zinarix Velocity no esta afiliado ni respaldado por los autores de Stunt Rally.

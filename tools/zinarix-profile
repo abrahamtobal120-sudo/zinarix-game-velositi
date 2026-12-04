@@ -1,0 +1,18 @@
+[settings]
+os=Windows
+arch=x86_64
+compiler=msvc
+compiler.version=192
+compiler.runtime=dynamic
+compiler.runtime_type=Release
+compiler.cppstd=17
+build_type=Release
+[options]
+freeimage/*:with_jpeg=libjpeg-turbo
+libtiff/*:jpeg=libjpeg-turbo
+libraw/*:with_jpeg=libjpeg-turbo
+jasper/*:with_libjpeg=libjpeg-turbo
+[conf]
+tools.cmake.cmaketoolchain:generator=Ninja
+tools.microsoft.msbuild:installation_path=
+tools.cmake.cmaketoolchain:extra_variables={"CMAKE_POLICY_VERSION_MINIMUM": "3.5"}
