@@ -50,3 +50,16 @@ for lang in ["en", "es"]:
         n += k
     path.write_text(theirs, encoding="utf-8")
     print(f"textos {lang}: {n} cambiados")
+
+# 4) quitar el nombre "Stunt Rally" de los textos de todos los idiomas y colecciones
+subprocess.run([py, "-I", str(tools / "debrand_texts.py"), str(run)], check=True)
+
+# 5) ejecutable y archivos sueltos con el nombre original
+binr = run / "bin" / "Release"
+if (binr / "StuntRally3.exe").exists():
+    (binr / "StuntRally3.exe").replace(binr / "ZinarixVelocity.exe")
+(binr / "ZinarixVelocity cfg.bat").write_bytes(b"ZinarixVelocity.exe cfg\r\n")
+for rel in ["bin/Release/StuntRally3 cfg.bat", "bin/Release/SR-Translator.exe", "Readme.md"]:
+    (run / rel).unlink(missing_ok=True)
+shutil.rmtree(run / "docs", ignore_errors=True)
+print("exe -> ZinarixVelocity.exe; docs y Readme de Stunt Rally quitados")

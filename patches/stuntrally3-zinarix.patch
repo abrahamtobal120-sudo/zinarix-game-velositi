@@ -1,3 +1,124 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index db88992..9bec210 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -25,7 +25,7 @@ if (NOT WIN32)
+     find_package(PkgConfig)
+ endif ()
+ 
+-project( StuntRally3 )
++project( ZinarixVelocity )
+ 
+ 
+ #  User Options  to disable building components  --------
+@@ -37,12 +37,12 @@ option(BUILD_TRANSL_TOOL    "Build the tool for translation updating, it creates
+ 
+ #  Linux prefers lower-case exe names
+ if (WIN32 OR APPLE)
+-    set(GAME_EXE StuntRally3)
++    set(GAME_EXE ZinarixVelocity)
+     set(EDITOR_EXE SR-Editor3)
+     set(SERVER_EXE SR-GameServer)
+     set(TRANSL_EXE SR-Translator)
+ else ()
+-    set(GAME_EXE stuntrally3)
++    set(GAME_EXE zinarixvelocity)
+     set(EDITOR_EXE sr-editor3)
+     set(SERVER_EXE sr-gameserver)
+     set(TRANSL_EXE sr-translator)
+@@ -244,12 +244,12 @@ set(CPACK_PACKAGE_DESCRIPTION "Stunt Rally is a 3D racing game with own Track Ed
+ set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "Stunt Rally is a 3D racing game with own Track Editor")
+ set(CPACK_PACKAGE_VENDOR "Crystal Hammer")
+ set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_SOURCE_DIR}/License.txt")
+-set(CPACK_PACKAGE_EXECUTABLES "StuntRally3" "Stunt Rally 3")
++set(CPACK_PACKAGE_EXECUTABLES "ZinarixVelocity" "Zinarix Velocity")
+ 
+ if (WIN32)
+     set(CPACK_GENERATOR INNOSETUP)
+     set(CPACK_ADD_REMOVE TRUE)
+-    set(CPACK_CREATE_DESKTOP_LINKS "StuntRally3" "Stunt Rally 3")
++    set(CPACK_CREATE_DESKTOP_LINKS "ZinarixVelocity" "Zinarix Velocity")
+ 
+     set(CPACK_INNOSETUP_ALLOW_CUSTOM_DIRECTORY ON)
+     set(CPACK_INNOSETUP_USE_MODERN_WIZARD ON)
+diff --git a/config/collections.xml b/config/collections.xml
+index 18f6455..0cdf589 100644
+--- a/config/collections.xml
++++ b/config/collections.xml
+@@ -68,30 +68,30 @@
+ <!--========================================================================================================================-->
+ 
+ 	<!-- SR -->
+-	<collection name="#60B0FFStunt Rally one" ver="1" difficulty="2" type="0" groups="1"
+-descr="The first, easy, original collection on Stunt Rally logo track. Each letter except river l, has just one gem, including the floating loop.">
++	<collection name="#60B0FFLogo one" ver="1" difficulty="2" type="0" groups="1"
++descr="The first, easy, original collection on the logo track. Each letter except river l, has just one gem, including the floating loop.">
+ 		<cartype names="Gravel|Asphalt|Extreme" />
+ 		<pass time="1:55" next="20" />
+ 		<track name="TestC12-SR" />
+ 	</collection>
+ 
+-	<collection name="#20FF20Stunt Rally more" ver="1" difficulty="3" type="1" groups="3"
+-descr="Collection on Stunt Rally logo track. Endurance type with many more gems to collect. Each letter except river l, has few gems, including the floating loop. Gems are also on terrain, rocks or in water.">
++	<collection name="#20FF20Logo more" ver="1" difficulty="3" type="1" groups="3"
++descr="Collection on the logo track. Endurance type with many more gems to collect. Each letter except river l, has few gems, including the floating loop. Gems are also on terrain, rocks or in water.">
+ 		<cartype names="Gravel|Asphalt|Hovercraft|Hover|Drone" />
+ 		<pass time="6:45" next="30" />
+ 		<track name="TestC12-SR" />
+ 	</collection>
+ 
+-	<collection name="#F0F020Stunt Rally hard" ver="1" difficulty="5" type="3" groups="4"
+-descr="Hard Stunt Rally track collection. Gems placed in difficult to get places, but not that high.">
++	<collection name="#F0F020Logo hard" ver="1" difficulty="5" type="3" groups="4"
++descr="Hard logo track collection. Gems placed in difficult to get places, but not that high.">
+ 		<cartype names="Hover|Drone" />
+ 		<sim boost="3" />
+ 		<pass time="4:45" next="30" />
+ 		<track name="TestC12-SR" />
+ 	</collection>
+ 
+-	<collection name="#FF8020Stunt Rally extreme" ver="1" difficulty="6" type="3" groups="8"
+-descr="Extreme Stunt Rally track collection. Highest locations for gems. Requires flying to get on top. Use any nearby hill to jump off high in direction towards gem.">
++	<collection name="#FF8020Logo extreme" ver="1" difficulty="6" type="3" groups="8"
++descr="Extreme logo track collection. Highest locations for gems. Requires flying to get on top. Use any nearby hill to jump off high in direction towards gem.">
+ 		<cartype names="Hover|Drone" />
+ 		<sim boost="3" />
+ 		<pass time="4:05" next="40" />
+diff --git a/data/gui/Editor_Main.layout b/data/gui/Editor_Main.layout
+index d0e9401..0f443e3 100644
+--- a/data/gui/Editor_Main.layout
++++ b/data/gui/Editor_Main.layout
+@@ -9,7 +9,7 @@
+ 		<UserString key="NotSized" value="1"/>
+ 
+ 		<Widget type="ImageBox" skin="ImageBox" position="0 530 496 169">
+-			<Property key="ImageTexture" value="stuntrally-logo.jpg"/>
++			<Property key="ImageTexture" value="zinarix-logo.jpg"/>
+ 			<!-- <Property key="ImageCoord" value="0 0 1892 645"/>  2.933  0.341 -->
+ 			<Property key="InheritsAlpha" value="false"/>
+ 		</Widget>
+diff --git a/data/gui/Game_Help.layout b/data/gui/Game_Help.layout
+index b53b738..79bd506 100644
+--- a/data/gui/Game_Help.layout
++++ b/data/gui/Game_Help.layout
+@@ -279,7 +279,7 @@
+ 			<Widget type="TabItem" skin="" position="2 24 794 562">
+ 				<Property key="Caption" value="#B080FF#{About}"/>
+ 				<Widget type="ImageBox" skin="ImageBox" position="2 0 790 269">
+-					<Property key="ImageTexture" value="stuntrally-logo.jpg"/>
++					<Property key="ImageTexture" value="zinarix-logo.jpg"/>
+ 					<!-- <Property key="ImageCoord" value="0 0 1892 645"/> 2.933 -->
+ 					<Property key="InheritsAlpha" value="false"/>
+ 				</Widget>
+@@ -347,7 +347,7 @@
+ 		<Property key="Alpha" value="1"/>
+ 		<Property key="Visible" value="false"/>
+ 		<Widget type="ImageBox" skin="ImageBox" position="200 0 400 136">
+-			<Property key="ImageTexture" value="stuntrally-logo.jpg"/>
++			<Property key="ImageTexture" value="zinarix-logo.jpg"/>
+ 			<!-- <Property key="ImageCoord" value="0 0 1892 645"/> 2.933 -->
+ 			<Property key="InheritsAlpha" value="false"/>
+ 		</Widget>
 diff --git a/data/gui/Game_Main.layout b/data/gui/Game_Main.layout
 index f09def2..e5b66fd 100644
 --- a/data/gui/Game_Main.layout
@@ -2142,10 +2263,115 @@ zRabEQg?pd=6&w<bx7s>L?@vOBaKZ!ZCv4&44Gwn>0A6^u7ecX#7JW1_GQx<9(1z{(
 zq*FbMJw6*VJGRGeYCFQO_4=Ce!x}2S!kLcOk39|3UjR{o9%^s<H3y-Y?a8xWz)|XO
 qA1BE$*)<1_{muXDtE?^KX!E#G2KV8M?=^4;e5oj^E0oHaJ^4SWUv{ei
 
+diff --git a/data/gui/core_language_cs_tag.xml b/data/gui/core_language_cs_tag.xml
+index 8f38536..57e46c0 100644
+--- a/data/gui/core_language_cs_tag.xml
++++ b/data/gui/core_language_cs_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Přispění</Tag>
+ 	<Tag name="Credits">Zásluhy</Tag>
+ 	<Tag name="Lesson">Lekce</Tag>
+-	<Tag name="DrivingSchool">Autoškola Stunt Rally</Tag>
++	<Tag name="DrivingSchool">Autoškola Zinarix Velocity</Tag>
+ 	<Tag name="LessonClick">tlačítkem přehrajete lekci</Tag>
+ 	<Tag name="UserDir">Cesta k profilu (logy, nastavení, uložené hry atd...)</Tag>
+ 	<Tag name="TipSliderReset">Pravým kliknutím na posuvník vyresetujete hodnotu.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Chyba v síti</Tag>
+ 	<Tag name="NetWrongPassword">Nesprávne heslo.</Tag>
+ 	<Tag name="NetGameProtocolError">Neslučitelné verze protokolu mezi zdroji (hráči).</Tag>
+-	<Tag name="NetMasterProtocolError">Neslučitelná verze protokolu - aktualizujte Stunt Rally nebo se spojte se správcem serveru.</Tag>
++	<Tag name="NetMasterProtocolError">Neslučitelná verze protokolu - aktualizujte Zinarix Velocity nebo se spojte se správcem serveru.</Tag>
+ 	<Tag name="NetMasterConnectionError">Nepodařilo se spojit s hlavním serverem.</Tag>
+ 	<Tag name="NewtworkFailed">Nepodařilo se inicializovat síťové spojení. Zkuste to, prosím, s jiným místním portem (přípojkou) a ujistěte se, že je váš firewall správně nastaven.</Tag>
+ 	<Tag name="NetSettings">Nastavení</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Vybrat</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Nastavení</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - editor tratí - verze</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - editor tratí - verze</Tag>
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_de_tag.xml b/data/gui/core_language_de_tag.xml
+index 1003a5c..3ff3887 100644
+--- a/data/gui/core_language_de_tag.xml
++++ b/data/gui/core_language_de_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Mitwirken</Tag>
+ 	<Tag name="Credits">Danksagungen</Tag>
+ 	<Tag name="Lesson">Lektion</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally Fahrschule</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity Fahrschule</Tag>
+ 	<Tag name="LessonClick">Klicken Sie auf die Schaltfläche, um eine Lektion abzuspielen</Tag>
+ 	<Tag name="UserDir">Benutzerpfad (Logs, Konfiguration, Benutzerdaten, etc.)</Tag>
+ 	<Tag name="TipSliderReset">RMT auf Schieberegler: Wert zurücksetzen.</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Auswählen</Tag>
+ 	<Tag name="PickSetParam">Param. mit f. Zeich. setzen:</Tag>
+ 	<Tag name="Settings">Optionen</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Streckeneditor - Version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Streckeneditor - Version</Tag>
+ 	<Tag name="CamSpeed">Kamerageschwindigkeit</Tag>
+ 	<Tag name="CamInertia">Kameraträgheit</Tag>
+ 	<Tag name="MinimapAndSize">Kartengröße</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Tastatur</Tag>
+ 	<Tag name="Hint-22text">Standardmäßig werden die Pfeile der Tastatur zum Fahren verwendet.</Tag>
+ 	<Tag name="Hint-23">Editoren</Tag>
+-	<Tag name="Hint-23text">Stunt Rally verfügt über einen eigenen Streckeneditor, mit dem Sie die Strecken verändern oder eigene erstellen können. Das Spiel hat auch einen Fahrzeug-Editor und viele andere Entwicklungswerkzeuge.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity verfügt über einen eigenen Streckeneditor, mit dem Sie die Strecken verändern oder eigene erstellen können. Das Spiel hat auch einen Fahrzeug-Editor und viele andere Entwicklungswerkzeuge.</Tag>
+ 	<Tag name="Hint-24">Einzelheiten</Tag>
+ 	<Tag name="Hint-24text">Auf den Registerkarten „Strecke“ und „Fahrzeug“ werden viele Informationen angezeigt. Sie können ihre Listen sortieren oder filtern. Manche Fahrzeuge sind schwierig zu fahren und fahren nur auf wenigen Strecken gut.</Tag>
+ 	<Tag name="Hint-25">Unterstützung</Tag>
+-	<Tag name="Hint-25text">Stunt Rally ist eine freie Open-Source-Software. Sie können zu diesem Projekt beitragen oder es mit Spenden unterstützen.</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Teststrecken</Tag>
+ 	<Tag name="Hint-26text">Am Anfang kann es sicherer sein und mehr Spaß machen, das Fahren auf großen Teststrecken ohne Straßen zu trainieren: Flat, TerrainBig, Fluids, Snow or Asphalt. Geben Sie den Namen in das Suchfeld ein, um schnell zu suchen.</Tag>
+ 	<Tag name="Hint-27">Handbremse</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
 diff --git a/data/gui/core_language_en_tag.xml b/data/gui/core_language_en_tag.xml
-index 1b4a583..3ee9e76 100644
+index 1b4a583..6fe9150 100644
 --- a/data/gui/core_language_en_tag.xml
 +++ b/data/gui/core_language_en_tag.xml
+@@ -1,4 +1,4 @@
+-﻿<?xml version="1.0" encoding="UTF-8"?>
++<?xml version="1.0" encoding="UTF-8"?>
+ <MyGUI>
+ 	<!--  Languages  not translated  -->
+ 	<Tag name="LANG_en">English (en)</Tag>
 @@ -62,7 +62,7 @@
  
  	<!--  How To Play  -->
@@ -2164,6 +2390,24 @@ index 1b4a583..3ee9e76 100644
  	<Tag name="NetMasterConnectionError">Couldn't reach the master server.</Tag>
  	<Tag name="NewtworkFailed">Failed to initialize networking. Try different local port and make sure your firewall is properly configured.</Tag>
  
+@@ -993,7 +993,7 @@
+ 	<Tag name="BasedOn">based on</Tag>
+ 	<Tag name="AndUsing">and using</Tag>
+ 	<Tag name="ProjectPage">project&apos;s page:</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 	
+ 	<!-- SR ver  settings_com.h  SET_VER -->
+ 	<Tag name="GameVersion">3.3</Tag>
+@@ -1357,7 +1357,7 @@
+ 
+ 	<!--  Editor  Settings  -->
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<!--  Editor  Settings main  -->
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
 @@ -1847,11 +1847,11 @@
  	<Tag name="Hint-22">Keyboard</Tag>
  	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
@@ -2179,7 +2423,7 @@ index 1b4a583..3ee9e76 100644
  	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
  	<Tag name="Hint-27">Handbrake</Tag>
 diff --git a/data/gui/core_language_es_tag.xml b/data/gui/core_language_es_tag.xml
-index 1a68311..b7aaaf2 100644
+index 1a68311..509c0ad 100644
 --- a/data/gui/core_language_es_tag.xml
 +++ b/data/gui/core_language_es_tag.xml
 @@ -29,7 +29,7 @@
@@ -2200,6 +2444,15 @@ index 1a68311..b7aaaf2 100644
  	<Tag name="NetMasterConnectionError">No se pudo alcanzar el servidor principal</Tag>
  	<Tag name="NewtworkFailed">Falla al iniciar red. Intenta un puerto local diferente y asegurate de que tu cotafuegos esta configurado apropiadamente</Tag>
  	<Tag name="NetSettings">Configuraciones</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Velocidad de camara</Tag>
+ 	<Tag name="CamInertia">Inercia de camara</Tag>
+ 	<Tag name="MinimapAndSize">Minimapa, tamaño</Tag>
 @@ -1247,11 +1247,11 @@
  	<Tag name="Hint-22">Keyboard</Tag>
  	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
@@ -2214,6 +2467,600 @@ index 1a68311..b7aaaf2 100644
  	<Tag name="Hint-26">Test tracks</Tag>
  	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
  	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_fi_tag.xml b/data/gui/core_language_fi_tag.xml
+index dec05f6..e148afb 100644
+--- a/data/gui/core_language_fi_tag.xml
++++ b/data/gui/core_language_fi_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Osallistuminen</Tag>
+ 	<Tag name="Credits">Kiitettävät</Tag>
+ 	<Tag name="Lesson">Oppitunti</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally -autokoulu</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity -autokoulu</Tag>
+ 	<Tag name="LessonClick">napsauta painiketta toistaaksesi oppituntia</Tag>
+ 	<Tag name="UserDir">Käyttäjäpolku (lokit, määritykset, käyttäjätiedot jne.)</Tag>
+ 	<Tag name="TipSliderReset">RMB liukusäätimessä - palauta oletusarvo.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Verkkovirhe</Tag>
+ 	<Tag name="NetWrongPassword">Väärä salasana.</Tag>
+ 	<Tag name="NetGameProtocolError">Vertaisten protokollaversiot ovat epäyhteensopivia.</Tag>
+-	<Tag name="NetMasterProtocolError">Yhteensopimaton protokollaversio - päivitä Stunt Rally tai ota yhteyttä palvelimen järjestelmänvalvojaan.</Tag>
++	<Tag name="NetMasterProtocolError">Yhteensopimaton protokollaversio - päivitä Zinarix Velocity tai ota yhteyttä palvelimen järjestelmänvalvojaan.</Tag>
+ 	<Tag name="NetMasterConnectionError">Pääpalvelimeen ei saatu yhteyttä.</Tag>
+ 	<Tag name="NewtworkFailed">Verkkoyhteyden alustaminen epäonnistui. Kokeile toista paikallista porttia ja varmista, että palomuurisi on määritetty oikein.</Tag>
+ 	<Tag name="NetSettings">Asetukset</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Asetukset</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Rataeditori - versio</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Rataeditori - versio</Tag>
+ 	<Tag name="CamSpeed">Kameran nopeus</Tag>
+ 	<Tag name="CamInertia">Kameran inertia</Tag>
+ 	<Tag name="MinimapAndSize">Pienoiskartta, koko</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_fr_tag.xml b/data/gui/core_language_fr_tag.xml
+index 3eac324..920e18e 100644
+--- a/data/gui/core_language_fr_tag.xml
++++ b/data/gui/core_language_fr_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Contribuant</Tag>
+ 	<Tag name="Credits">Crédits</Tag>
+ 	<Tag name="Lesson">Leçon</Tag>
+-	<Tag name="DrivingSchool">Ecole de conduite Stunt Rally</Tag>
++	<Tag name="DrivingSchool">Ecole de conduite Zinarix Velocity</Tag>
+ 	<Tag name="LessonClick">cliquez sur le bouton pour jouer une leçon</Tag>
+ 	<Tag name="UserDir">Chemin utilisateur (journaux, fichiers de configuration, etc.)</Tag>
+ 	<Tag name="TipSliderReset">Clic droit sur un glisseur - réinitialiser à la valeur par défaut.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Erreur réseau</Tag>
+ 	<Tag name="NetWrongPassword">Mot de passe incorrect.</Tag>
+ 	<Tag name="NetGameProtocolError">Versions du protocole incompatibles entre les pairs.</Tag>
+-	<Tag name="NetMasterProtocolError">Version du protocole incompatible - mettez à jour Stunt Rally ou contactez l'administrateur du serveur.</Tag>
++	<Tag name="NetMasterProtocolError">Version du protocole incompatible - mettez à jour Zinarix Velocity ou contactez l'administrateur du serveur.</Tag>
+ 	<Tag name="NetMasterConnectionError">Impossible d'atteindre le serveur maître.</Tag>
+ 	<Tag name="NewtworkFailed">Échec de l'initialisation du réseau. Essayez d'utiliser un port local différent et vérifiez que votre pare-feu est correctement configuré.</Tag>
+ 	<Tag name="NetSettings">Réglages</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Sélectionner</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Réglages</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Éditeur de circuit - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Éditeur de circuit - version</Tag>
+ 	<Tag name="CamSpeed">Vitesse de la caméra</Tag>
+ 	<Tag name="CamInertia">Inertie de la caméra</Tag>
+ 	<Tag name="MinimapAndSize">Taille de la mini carte</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Clavier</Tag>
+ 	<Tag name="Hint-22text">Par défaut, les flèches du clavier sont utilisées pour conduire.</Tag>
+ 	<Tag name="Hint-23">Éditeurs</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Détails</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Soutien</Tag>
+-	<Tag name="Hint-25text">Stunt Rally est un logiciel libre et open source. Vous pouvez contribuer à ce projet ou le soutenir par un ou plusieurs dons.</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Pistes d'essai</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Frein à main</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_hu_HU_tag.xml b/data/gui/core_language_hu_HU_tag.xml
+index 96c27fe..8a0b78e 100644
+--- a/data/gui/core_language_hu_HU_tag.xml
++++ b/data/gui/core_language_hu_HU_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Közreműködés</Tag>
+ 	<Tag name="Credits">Köszönetnyilvánítás</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">User Path (logs, configs, user data, etc)</Tag>
+ 	<Tag name="TipSliderReset">RMB on slider - reset to default value.</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_it_tag.xml b/data/gui/core_language_it_tag.xml
+index 225e5c5..b14350f 100644
+--- a/data/gui/core_language_it_tag.xml
++++ b/data/gui/core_language_it_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Contributing</Tag>
+ 	<Tag name="Credits">Credits</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">Percorso utente (log, config, user data, ecc.)</Tag>
+ 	<Tag name="TipSliderReset">RMB su cursore - riavvia il valore predefinito.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Errore di rete</Tag>
+ 	<Tag name="NetWrongPassword">Password errata.</Tag>
+ 	<Tag name="NetGameProtocolError">Versioni del protocollo incompatibili tra i peer.</Tag>
+-	<Tag name="NetMasterProtocolError">Versione del protocollo non compatibile - aggiorna Stunt Rally o contatta l'amministratore del server.</Tag>
++	<Tag name="NetMasterProtocolError">Versione del protocollo non compatibile - aggiorna Zinarix Velocity o contatta l'amministratore del server.</Tag>
+ 	<Tag name="NetMasterConnectionError">Impossibile raggiungere il master server.</Tag>
+ 	<Tag name="NewtworkFailed">Failed to initialize networking. Try different local port and make sure your firewall is properly configured.</Tag>
+ 	<Tag name="NetSettings">Impostazioni</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Prendi</Tag>
+ 	<Tag name="PickSetParam">Imposta i parametri, contrassegnati con</Tag>
+ 	<Tag name="Settings">Impostazioni</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Editor di piste - versione</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Editor di piste - versione</Tag>
+ 	<Tag name="CamSpeed">Velocità della camera</Tag>
+ 	<Tag name="CamInertia">Inerzia della camera</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, grandezza</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_ja_tag.xml b/data/gui/core_language_ja_tag.xml
+index 453e70e..4d47fc8 100644
+--- a/data/gui/core_language_ja_tag.xml
++++ b/data/gui/core_language_ja_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">貢献する</Tag>
+ 	<Tag name="Credits">クレジット</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">User Path (logs, configs, user data, etc)</Tag>
+ 	<Tag name="TipSliderReset">RMB on slider - reset to default value.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Network Error</Tag>
+ 	<Tag name="NetWrongPassword">Wrong password.</Tag>
+ 	<Tag name="NetGameProtocolError">Incompatible protocol versions between peers.</Tag>
+-	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Stunt Rally or contact server administrator.</Tag>
++	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Zinarix Velocity or contact server administrator.</Tag>
+ 	<Tag name="NetMasterConnectionError">Couldn't reach the master server.</Tag>
+ 	<Tag name="NewtworkFailed">Failed to initialize networking. Try different local port and make sure your firewall is properly configured.</Tag>
+ 	<Tag name="NetSettings">Settings</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_nl_NL_tag.xml b/data/gui/core_language_nl_NL_tag.xml
+index d181be2..069a55f 100644
+--- a/data/gui/core_language_nl_NL_tag.xml
++++ b/data/gui/core_language_nl_NL_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Bijdragen</Tag>
+ 	<Tag name="Credits">Met dank aan</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">User Path (logs, configs, user data, etc)</Tag>
+ 	<Tag name="TipSliderReset">RMB on slider - reset to default value.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Netwerkfout</Tag>
+ 	<Tag name="NetWrongPassword">Het wachtwoord is onjuist.</Tag>
+ 	<Tag name="NetGameProtocolError">Incompatibele protocolversies tussen peers.</Tag>
+-	<Tag name="NetMasterProtocolError">Incompatibele protocolversie. Werk Stunt Rally bij of neem contact op met de serverbeheerder.</Tag>
++	<Tag name="NetMasterProtocolError">Incompatibele protocolversie. Werk Zinarix Velocity bij of neem contact op met de serverbeheerder.</Tag>
+ 	<Tag name="NetMasterConnectionError">Er kan geen verbinding worden gemaakt met de hoofdserver.</Tag>
+ 	<Tag name="NewtworkFailed">Het netwerksysteem kan niet worden geladen. Probeer een ander poortnummer en zorg er voor dat de firewall juist is ingesteld.</Tag>
+ 	<Tag name="NetSettings">Instellingen</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_pl_tag.xml b/data/gui/core_language_pl_tag.xml
+index c77e157..1718a2a 100644
+--- a/data/gui/core_language_pl_tag.xml
++++ b/data/gui/core_language_pl_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Rozwój</Tag>
+ 	<Tag name="Credits">Kredyty</Tag>
+ 	<Tag name="Lesson">Lekcja</Tag>
+-	<Tag name="DrivingSchool">Szkoła jazdy Stunt Rally</Tag>
++	<Tag name="DrivingSchool">Szkoła jazdy Zinarix Velocity</Tag>
+ 	<Tag name="LessonClick">naciśnij aby odtworzyć lekcje</Tag>
+ 	<Tag name="UserDir">Katalog użytkownika (logi, konfigi, dane, itp.)</Tag>
+ 	<Tag name="TipSliderReset">Prawy przycisk myszy na suwaku - ustaw domyślną wartość.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Błąd sieci</Tag>
+ 	<Tag name="NetWrongPassword">Nieprawidłowe hasło.</Tag>
+ 	<Tag name="NetGameProtocolError">Niekompatybilne wersje protokołu między graczami.</Tag>
+-	<Tag name="NetMasterProtocolError">Niekompatybilne wersje protokołu - pobierz nowsze Stunt Rally lub skontaktuj się z administratorem serwera.</Tag>
++	<Tag name="NetMasterProtocolError">Niekompatybilne wersje protokołu - pobierz nowsze Zinarix Velocity lub skontaktuj się z administratorem serwera.</Tag>
+ 	<Tag name="NetMasterConnectionError">Brak dostępu do serwera głównego.</Tag>
+ 	<Tag name="NewtworkFailed">Nieudana inicjalizacja sieci. Spróbuj inny port lokalny i upewnij się że firewall jest odpowiednio skonfigurowany.</Tag>
+ 	<Tag name="NetSettings">Ustawienia</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Wybierz</Tag>
+ 	<Tag name="PickSetParam">Ustaw parametry, oznaczone</Tag>
+ 	<Tag name="Settings">Ustawienia</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Edytor Tras - wersja</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Edytor Tras - wersja</Tag>
+ 	<Tag name="CamSpeed">Szybkość kamery</Tag>
+ 	<Tag name="CamInertia">Bezwładność kamery</Tag>
+ 	<Tag name="MinimapAndSize">Minimapa, rozmiar</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Klawiatura</Tag>
+ 	<Tag name="Hint-22text">Domyślnie, strzałki klawiatury służą do kierowania.</Tag>
+ 	<Tag name="Hint-23">Edytory</Tag>
+-	<Tag name="Hint-23text">Stunt Rally ma własny Edytor Tras, w którym możesz modyfikować trasy lub tworzyć własne. Gra ma również swój edytor pojazdów i wiele innych narzędzi rozwojowych.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity ma własny Edytor Tras, w którym możesz modyfikować trasy lub tworzyć własne. Gra ma również swój edytor pojazdów i wiele innych narzędzi rozwojowych.</Tag>
+ 	<Tag name="Hint-24">Szczegóły</Tag>
+ 	<Tag name="Hint-24text">Zakładki Tras i Pojazdów pokazują wiele informacji. Możesz sortować i filtrować ich listy. Niektóre pojazdy ciężko się prowadzi i mogą jechać dobrze tylko na kilku trasach.</Tag>
+ 	<Tag name="Hint-25">Wsparcie</Tag>
+-	<Tag name="Hint-25text">Stunt Rally jest Darmowym I Otwartym Oprogramowaniem. Możesz rozwijać ten projekt lub wesprzeć go darowizną(ami).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Trasy testowe</Tag>
+ 	<Tag name="Hint-26text">Na początku może być bezpieczniej i więcej frajdy, trenując jazdę na dużych trasach testowych bez dróg: Flat, TerrainBig, Fluids, Snow lub Asphalt. Wpisz w polu szukania tras by je znaleźć.</Tag>
+ 	<Tag name="Hint-27">Ręczny hamulec</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_pt_BR_tag.xml b/data/gui/core_language_pt_BR_tag.xml
+index 8130212..268bc2a 100644
+--- a/data/gui/core_language_pt_BR_tag.xml
++++ b/data/gui/core_language_pt_BR_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Contribuição</Tag>
+ 	<Tag name="Credits">Créditos</Tag>
+ 	<Tag name="Lesson">Lição</Tag>
+-	<Tag name="DrivingSchool">Autoescola Stunt Rally</Tag>
++	<Tag name="DrivingSchool">Autoescola Zinarix Velocity</Tag>
+ 	<Tag name="LessonClick">Clique no botão para assistir a lição</Tag>
+ 	<Tag name="UserDir">Rota de usuário (registros, configurações, dados de usuário, etc)</Tag>
+ 	<Tag name="TipSliderReset">Clique com o botão direito do mouse em um controle deslizante - redefina o valor padrão.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Erro de rede</Tag>
+ 	<Tag name="NetWrongPassword">Senha errada.</Tag>
+ 	<Tag name="NetGameProtocolError">Versão incompatível do protocolo entre os jogadores.</Tag>
+-	<Tag name="NetMasterProtocolError">Versão de protocolo incompatível - atualize o Stunt Rally ou contate o administrador do servidor.</Tag>
++	<Tag name="NetMasterProtocolError">Versão de protocolo incompatível - atualize o Zinarix Velocity ou contate o administrador do servidor.</Tag>
+ 	<Tag name="NetMasterConnectionError">Não foi possível chegar ao servidor mestre.</Tag>
+ 	<Tag name="NewtworkFailed">Falha na inicialização da rede. Tente diferentes portas locais e certifique-se de que o firewall está corretamente configurado.</Tag>
+ 	<Tag name="NetSettings">Configurações</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Settings</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Velocidade da câmera</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_ro_tag.xml b/data/gui/core_language_ro_tag.xml
+index c0268a1..f092d9d 100644
+--- a/data/gui/core_language_ro_tag.xml
++++ b/data/gui/core_language_ro_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Contributing</Tag>
+ 	<Tag name="Credits">Credits</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">User Path (logs, configs, user data, etc)</Tag>
+ 	<Tag name="TipSliderReset">RMB on slider - reset to default value.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Network Error</Tag>
+ 	<Tag name="NetWrongPassword">Wrong password.</Tag>
+ 	<Tag name="NetGameProtocolError">Incompatible protocol versions between peers.</Tag>
+-	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Stunt Rally or contact server administrator.</Tag>
++	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Zinarix Velocity or contact server administrator.</Tag>
+ 	<Tag name="NetMasterConnectionError">Couldn't reach the master server.</Tag>
+ 	<Tag name="NewtworkFailed">Failed to initialize networking. Try different local port and make sure your firewall is properly configured.</Tag>
+ 	<Tag name="NetSettings">Settings</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Pick</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Setări</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Viteza camerei</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_ru_tag.xml b/data/gui/core_language_ru_tag.xml
+index 3e02876..4beea73 100644
+--- a/data/gui/core_language_ru_tag.xml
++++ b/data/gui/core_language_ru_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Вклад</Tag>
+ 	<Tag name="Credits">Кредиты</Tag>
+ 	<Tag name="Lesson">Урок</Tag>
+-	<Tag name="DrivingSchool">Школа вождения Stunt Rally</Tag>
++	<Tag name="DrivingSchool">Школа вождения Zinarix Velocity</Tag>
+ 	<Tag name="LessonClick">нажмите кнопку, чтобы воспроизвести урок</Tag>
+ 	<Tag name="UserDir">Путь пользователя (данные пользователя)</Tag>
+ 	<Tag name="TipSliderReset">RMB на ползунке - сброс значения по умолчанию.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Ошибка сети</Tag>
+ 	<Tag name="NetWrongPassword">Неверный пароль.</Tag>
+ 	<Tag name="NetGameProtocolError">Несовместимая версия протокола между ровнями.</Tag>
+-	<Tag name="NetMasterProtocolError">Несовместимая версия протокола - обнови Stunt Rally или свяжись с сервером администратора.</Tag>
++	<Tag name="NetMasterProtocolError">Несовместимая версия протокола - обнови Zinarix Velocity или свяжись с сервером администратора.</Tag>
+ 	<Tag name="NetMasterConnectionError">Главный сервер не доступен.</Tag>
+ 	<Tag name="NewtworkFailed">Ошибка инициализации сети. Попробуй другой лок. порт и проверь конфигурацию брандмауэра.</Tag>
+ 	<Tag name="NetSettings">Настройки</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Выбор</Tag>
+ 	<Tag name="PickSetParam">Уст. параметры, по умол.</Tag>
+ 	<Tag name="Settings">Настройки</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Ред. трасс - версия</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Ред. трасс - версия</Tag>
+ 	<Tag name="CamSpeed">Скорость камеры</Tag>
+ 	<Tag name="CamInertia">Инерц. камера</Tag>
+ 	<Tag name="MinimapAndSize">Мини-карта, размер</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Клавиатура</Tag>
+ 	<Tag name="Hint-22text">По умолчанию для управления используются стрелки клавиатуры.</Tag>
+ 	<Tag name="Hint-23">Редакция</Tag>
+-	<Tag name="Hint-23text">Stunt Rally поставляется с собственным редактором трасс, в котором вы можете изменять их или создавать свои собственные. В игре также есть редактор автомобилей и множество других инструментов разработки.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity поставляется с собственным редактором трасс, в котором вы можете изменять их или создавать свои собственные. В игре также есть редактор автомобилей и множество других инструментов разработки.</Tag>
+ 	<Tag name="Hint-24">Подробности</Tag>
+ 	<Tag name="Hint-24text">На вкладках \списки можно сортировать или фильтровать. Некоторые автомобили сложны в управлении и хорошо едут только на некоторых трассах.</Tag>
+ 	<Tag name="Hint-25">Поддержка</Tag>
+-	<Tag name="Hint-25text">Stunt Rally - это бесплатное программное обеспечение с открытым исходным кодом. Вы можете внести свой вклад в этот проект или поддержать его пожертвованием (пожертвованиями).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Испытательные треки</Tag>
+ 	<Tag name="Hint-26text">В начале пути может быть безопаснее и интереснее тренироваться ездить на больших испытательных треках без дорог: Плоский, Большой Рельеф , Жидкости, Снег или Асфальт. Введите название в поле поиска для быстрого поиска.</Tag>
+ 	<Tag name="Hint-27">Ручной тормоз</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
+diff --git a/data/gui/core_language_sk_tag.xml b/data/gui/core_language_sk_tag.xml
+index ab6ee33..a93a8c1 100644
+--- a/data/gui/core_language_sk_tag.xml
++++ b/data/gui/core_language_sk_tag.xml
+@@ -29,7 +29,7 @@
+ 	<Tag name="Contributing">Contributing</Tag>
+ 	<Tag name="Credits">Credits</Tag>
+ 	<Tag name="Lesson">Lesson</Tag>
+-	<Tag name="DrivingSchool">Stunt Rally driving school</Tag>
++	<Tag name="DrivingSchool">Zinarix Velocity driving school</Tag>
+ 	<Tag name="LessonClick">click button to play a lesson</Tag>
+ 	<Tag name="UserDir">User Path (logs, configs, user data, etc)</Tag>
+ 	<Tag name="TipSliderReset">RMB on slider - reset to default value.</Tag>
+@@ -453,7 +453,7 @@
+ 	<Tag name="NetworkError">Network Error</Tag>
+ 	<Tag name="NetWrongPassword">Nesprávne heslo.</Tag>
+ 	<Tag name="NetGameProtocolError">Incompatible protocol versions between peers.</Tag>
+-	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Stunt Rally or contact server administrator.</Tag>
++	<Tag name="NetMasterProtocolError">Incompatible protocol version - update Zinarix Velocity or contact server administrator.</Tag>
+ 	<Tag name="NetMasterConnectionError">Couldn't reach the master server.</Tag>
+ 	<Tag name="NewtworkFailed">Failed to initialize networking. Try different local port and make sure your firewall is properly configured.</Tag>
+ 	<Tag name="NetSettings">Nastavenie</Tag>
+@@ -919,7 +919,7 @@
+ 	<Tag name="Pick">Vybrať</Tag>
+ 	<Tag name="PickSetParam">Set parameters, marked with</Tag>
+ 	<Tag name="Settings">Nastavenia</Tag>
+-	<Tag name="SREditorVersion">Stunt Rally - Track Editor - version</Tag>
++	<Tag name="SREditorVersion">Zinarix Velocity - Track Editor - version</Tag>
+ 	<Tag name="CamSpeed">Camera speed</Tag>
+ 	<Tag name="CamInertia">Camera inertia</Tag>
+ 	<Tag name="MinimapAndSize">Minimap, size</Tag>
+@@ -1247,11 +1247,11 @@
+ 	<Tag name="Hint-22">Keyboard</Tag>
+ 	<Tag name="Hint-22text">By default, keyboard arrows are used to drive.</Tag>
+ 	<Tag name="Hint-23">Editors</Tag>
+-	<Tag name="Hint-23text">Stunt Rally comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
++	<Tag name="Hint-23text">Zinarix Velocity comes with its own Track Editor, where you can modify its tracks or create your own. Game also has its vehicle editor and many other development tools.</Tag>
+ 	<Tag name="Hint-24">Details</Tag>
+ 	<Tag name="Hint-24text">Track and Vehicle tabs show a lot of information. You can sort or filter their lists. Some vehicles are difficult to drive, and will only drive well on few tracks.</Tag>
+ 	<Tag name="Hint-25">Support</Tag>
+-	<Tag name="Hint-25text">Stunt Rally is Free Libre Open Source Software. You can contribute to this project or support it with donation(s).</Tag>
++	<Tag name="Hint-25text">Zinarix Velocity is Free Libre Open Source Software (GPLv3), based on Stunt Rally 3 by Crystal Hammer and contributors.</Tag>
+ 	<Tag name="Hint-26">Test tracks</Tag>
+ 	<Tag name="Hint-26text">When beginning it may be safer and more fun, to train driving on big test tracks with no roads: Flat, TerrainBig, Fluids, Snow or Asphalt. Type name in find box for quick search.</Tag>
+ 	<Tag name="Hint-27">Handbrake</Tag>
+@@ -1381,6 +1381,6 @@
+ 	<Tag name="LANG_hu_HU">Magyar (hu)</Tag>
+ 	<Tag name="LANG_ja">日本語 (ja)</Tag>
+ 	<Tag name="GameVersion">3.3</Tag>
+-	<Tag name="PageURL">https://cryham.org/stuntrally/</Tag>
++	<Tag name="PageURL">https://github.com/abrahamtobal120-sudo/zinarix-game-velositi</Tag>
+ 
+ </MyGUI>
+\ No newline at end of file
 diff --git a/data/hud/menu_cur.png b/data/hud/menu_cur.png
 index 6a7a37ae4f839c62899b89003b4667e508c8f5d9..8f955e633d53db64b037f63a739300f0332b8039 100644
 GIT binary patch
@@ -2821,3 +3668,69 @@ index bc68886..7c4fe35 100644
  	mWindow = helper.getWindow();
  
  	return true;
+diff --git a/src/game/Game_SceneInit.cpp b/src/game/Game_SceneInit.cpp
+index 77371ef..03f1549 100644
+--- a/src/game/Game_SceneInit.cpp
++++ b/src/game/Game_SceneInit.cpp
+@@ -47,7 +47,7 @@ bool Args::Help()  // ❔
+ {
+ 	if (has("?") || has("help"))
+ 	{
+-		cout << "StuntRally3  command line Arguments help  ----\n";
++		cout << "ZinarixVelocity  command line Arguments help  ----\n";
+ 		Common("");
+ 		cout << "  check - Does a check for tracks.ini, championships.xml, challenges.xml, missing track ghosts, etc.\n";
+ 		cout << "  \n";
+diff --git a/src/game/Gui_Util.cpp b/src/game/Gui_Util.cpp
+index e584f07..828f9ad 100644
+--- a/src/game/Gui_Util.cpp
++++ b/src/game/Gui_Util.cpp
+@@ -404,7 +404,7 @@ void CGui::Url(const string& url)
+ }
+ void CGui::btnWebsite(WP)
+ {
+-	Url("https://cryham.org/stuntrally/");
++	Url("https://github.com/abrahamtobal120-sudo/zinarix-game-velositi");
+ }
+ void CGui::btnWiki(WP)
+ {
+@@ -420,7 +420,7 @@ void CGui::btnOpenChat(WP)
+ }
+ void CGui::btnSources(WP)
+ {
+-	Url("https://github.com/stuntrally/stuntrally3");
++	Url("https://github.com/abrahamtobal120-sudo/zinarix-game-velositi/tree/release");
+ }
+ void CGui::btnEdTut(WP)
+ {
+@@ -432,7 +432,7 @@ void CGui::btnTransl(WP)
+ }
+ void CGui::btnDonations(WP)
+ {
+-	Url("https://cryham.org/donate/");
++	Url("https://github.com/abrahamtobal120-sudo/zinarix-game-velositi/issues");
+ }
+ 
+ 
+diff --git a/src/network/game-server/main.cpp b/src/network/game-server/main.cpp
+index 14e1037..91f8987 100644
+--- a/src/network/game-server/main.cpp
++++ b/src/network/game-server/main.cpp
+@@ -280,7 +280,7 @@ private:
+ //--------------------------------------------------------------------------------
+ const std::string StatusPage::m_templates[] =
+ {
+-	"Stunt Rally 3 Master Server Status Page\n"
++	"Zinarix Velocity Master Server Status Page\n"
+ 	"====================================\n"
+ 	"\n"
+ 	"Currently, there are %GAMES% available games.\n"
+@@ -316,7 +316,7 @@ const std::string StatusPage::m_templates[] =
+ //--------------------------------------------------------------------------------
+ int main(int argc, char** argv)
+ {
+-	std::cout << "Stunt Rally Master Server - version " << VERSIONSTRING << std::endl;
++	std::cout << "Zinarix Velocity Master Server - version " << VERSIONSTRING << std::endl;
+ 	int port = protocol::DEFAULT_PORT;
+ 	bool daemonize = false;
+ 	std::string statusFile;

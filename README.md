@@ -6,8 +6,19 @@ con identidad visual propia en negro y azul eléctrico (`#00AEFF`).
 ## Descarga
 
 Ve a **[Releases](../../releases)** y descarga **todos** los archivos de la versión
-(`ZinarixVelocity-1.0.0-instalador.exe` y sus `.bin`) en la misma carpeta, y ejecuta el `.exe`.
+(`ZinarixVelocity-1.1.0-instalador.exe` y sus dos `.bin`) en la misma carpeta, y ejecuta el `.exe`.
 Se instala solo para tu usuario, sin permisos de administrador.
+
+## Novedades de la versión 1.1
+
+- El juego ya no muestra el nombre "Stunt Rally": textos en los 15 idiomas, pistas de ayuda,
+  escuela de manejo, colecciones de gemas y enlace web ahora dicen Zinarix Velocity
+  (se conserva solo la atribución obligatoria por la GPL).
+- Ejecutable renombrado a `ZinarixVelocity.exe`; se quitaron la documentación y el Readme de Stunt Rally
+  de la carpeta del juego y la herramienta de traducción.
+- Código: título de ventana, ayuda de línea de comandos, enlaces de los botones (web, código fuente)
+  y nombre del ejecutable en CMake cambiados a Zinarix Velocity (`patches/stuntrally3-zinarix.patch`).
+- El instalador actualiza encima de la 1.0 y borra los archivos viejos.
 
 ## Qué trae la versión 1.0
 
@@ -32,10 +43,10 @@ Este repositorio contiene **los cambios de Zinarix Velocity** sobre Stunt Rally 
 |---|---|
 | `patches/stuntrally3-zinarix.patch` | Cambios al código y datos de stuntrally3 (aplicar con `git apply` sobre el commit `bc5e519` de stuntrally3) |
 | `assets/` | Logotipo, icono y fuente Orbitron con su licencia |
-| `tools/` | Scripts que generan el logo, recolorean la interfaz, rediseñan el menú y aplican la marca; script de compilación sin admin (MSVC portátil + Conan) |
+| `tools/` | Scripts que quitan el nombre original de los textos (`debrand_texts.py`), generan el logo, recolorean la interfaz, rediseñan el menú y aplican la marca; script de compilación sin admin (MSVC portátil + Conan) |
 | `installer/` | Script de Inno Setup del instalador |
 
-El ejecutable de la versión 1.0 es el de Stunt Rally 3.3 sin modificar (su código fuente:
+El ejecutable del instalador es el de Stunt Rally 3.3 sin modificar (solo renombrado) (su código fuente:
 https://github.com/stuntrally/stuntrally3, versión 3.3); los cambios de esta versión están en los datos
 (`tools/brand_runtime.py` los aplica sobre una copia de Stunt Rally 3.3).
 

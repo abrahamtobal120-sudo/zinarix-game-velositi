@@ -2,14 +2,14 @@
 ; Basado en dist/installer.iss de Stunt Rally 3 (GPLv3).
 ; Se instala solo para el usuario actual: no pide permisos de administrador.
 ; Compilar:  ISCC.exe zinarix-installer.iss
-; Entrada:   carpeta zinarix-run junto a este repositorio (juego + data + config + docs, ya con el branding aplicado)
+; Entrada:   carpeta zinarix-run junto a este repositorio (juego + data + config, ya con el branding aplicado)
 
 #define ZV_Path    AddBackslash(SourcePath) + "..\..\zinarix-run\"
 #define Out_Path   AddBackslash(SourcePath) + "..\..\release-out\"
 
 #define ZV_Name    "Zinarix Velocity"
-#define ZV_Version "1.0.0"
-#define ZV_Exe     "\bin\Release\StuntRally3.exe"
+#define ZV_Version "1.1.0"
+#define ZV_Exe     "\bin\Release\ZinarixVelocity.exe"
 #define ZV_Ed_Exe  "\bin\Release\SR-Editor3.exe"
 #define ZV_Url     "https://github.com/abrahamtobal120-sudo/zinarix-game-velositi"
 
@@ -54,6 +54,14 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[InstallDelete]
+; restos de la version 1.0 (al actualizar encima)
+Type: files; Name: "{app}\bin\Release\StuntRally3.exe"
+Type: files; Name: "{app}\bin\Release\StuntRally3 cfg.bat"
+Type: files; Name: "{app}\bin\Release\SR-Translator.exe"
+Type: files; Name: "{app}\Readme.md"
+Type: filesandordirs; Name: "{app}\docs"
 
 [Files]
 Source: "{#ZV_Path}*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
